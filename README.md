@@ -1,64 +1,64 @@
 # JEI x Nodeworks
 
-Addon client-side que integra o **Just Enough Items (JEI)** ao **Nodeworks (NW)**: ao clicar no **+** de uma receita no JEI com o Inventory Terminal aberto, os ingredientes que faltam e que a rede sabe craftar são pedidos ao autocraft do NW, usando a própria janela de quantidade do NW.
+Client-side addon that connects **Just Enough Items (JEI)** to **Nodeworks (NW)**: clicking **+** on a JEI recipe while the Inventory Terminal is open asks the NW autocrafter for the missing ingredients the network can craft, using NW's own craft amount dialog.
 
-## Funcionalidades
+## Features
 
-- **Confirmar todos:** abre a janela de quantidade do NW para o primeiro ingrediente faltante craftável; Craft/Enter pede ele e todos os próximos com as quantidades que faltam. Shift + Craft/Enter pede só o atual, para revisar um por um. Uma dica embaixo da janela mostra o que cada tecla faz.
-- **Quantidade exata:** desconta inventário do jogador, grid, rede, itens prontos na linha fixada e crafts ainda em andamento.
-- **Shift+clique:** pede o suficiente para 1 stack do resultado.
-- **Prévia no JEI:** slots craftáveis em azul, faltantes sem autocraft em vermelho, botão azul/laranja e tooltip com o que será craftado.
-- **Craftáveis bloqueados:** itens com receita mas sem Network Controller ou sem handler aparecem em vermelho com o motivo, e não entram na fila.
-- **Fila de espera por CPU:** o NW recusa crafts quando todos os CPUs estão ocupados; o addon guarda o pedido e o reenvia quando um craft do jogador termina.
-- **Preenchimento automático:** quando os crafts terminam, o grid é preenchido sozinho com a receita. Cancelável no painel (clique direito) e cancelado se você mexer no grid com outro item.
-- **R / U / A no terminal:** os atalhos do JEI funcionam nos itens da rede (com a variante certa), na linha fixada e no painel da fila.
-- **Alt + clique no JEI:** com o terminal aberto, Alt + clique num item da lista ou dos bookmarks do JEI abre a janela de craft do NW (Shift: 1 stack).
-- **Tooltip da rede:** com o terminal aberto, os itens mostram a quantidade na rede e se são craftáveis.
-- **Painel da fila:** à esquerda do terminal, no estilo visual do NW, mostra os próximos itens e os que aguardam CPU; clique direito remove um item da espera.
-- **Esc/Cancelar** em qualquer janela cancela a fila inteira, incluindo o que ainda não foi enviado.
-- **Falha segura:** se uma versão do NW quebrar a integração, o addon se desliga com um aviso no log, sem crash.
+- **Confirm all:** opens NW's craft amount dialog for the first missing craftable ingredient; Craft/Enter requests it and every next one with the missing amounts. Shift + Craft/Enter requests only the current one, to review them one by one. A hint under the dialog shows what each key does.
+- **Exact amounts:** subtracts the player inventory, crafting grid, network storage, ready items in the pinned row and crafts still in progress.
+- **Shift + click:** requests enough for one stack of the result.
+- **JEI preview:** craftable slots in blue, missing slots without autocraft in red, blue/orange button and a tooltip listing what will be crafted.
+- **Blocked craftables:** items with a recipe but no Network Controller or no handler show in red with the reason, and are not queued.
+- **Wait for a CPU:** NW refuses crafts when every Crafting CPU is busy; the addon keeps the request and resends it when one of the player's crafts finishes.
+- **Grid auto-fill:** when the crafts finish, the crafting grid fills itself with the recipe. Can be cancelled in the queue panel (right-click), and is cancelled if you put a different item in the grid.
+- **R / U / A in the terminal:** JEI's keys work on network items (with the right variant), the pinned row and the queue panel.
+- **Alt + click in JEI:** with the terminal open, Alt + click on an item in the JEI list or bookmarks opens NW's craft dialog (Shift: one stack).
+- **Network tooltip:** with the terminal open, items show their network count and whether they are autocraftable.
+- **Queue panel:** on the left of the terminal, in NW's visual style, lists the next items and the ones waiting for a CPU; right-click removes a waiting item.
+- **Esc/Cancel** in any dialog cancels the whole queue, including what has not been sent yet.
+- **Fails safely:** if an NW version breaks the integration, the addon disables itself with a log warning instead of crashing.
 
-## Configuração
+## Configuration
 
-Em **Mods → JEI x Nodeworks → Config** (tela nativa do NeoForge) ou no arquivo `config/jeinw-client.toml`. Tudo vem ligado por padrão:
+In **Mods → JEI x Nodeworks → Config** (NeoForge's built-in screen) or in `config/jeinw-client.toml`. Everything is on by default:
 
-| Seção | Opção | O que faz |
+| Section | Option | What it does |
 |---|---|---|
-| `transfer` | `autoCraftMissing` | O **+** abre a janela de craft para os faltantes craftáveis. |
-| `transfer` | `confirmAllByDefault` | Craft/Enter pede todos; Shift pede só o atual. Desligado: o contrário. |
-| `transfer` | `autoFillGrid` | Preenche o grid quando os crafts terminam. |
-| `queue` | `waitForFreeCpu` | Guarda pedidos recusados por CPU ocupado e reenvia depois. |
-| `queue` | `showQueuePanel` | Mostra o painel da fila. |
-| `jei` | `altClickCraft` | Alt + clique na lista/bookmarks do JEI pede craft. |
-| `jei` | `networkTooltip` | Estoque e autocraft da rede no tooltip. |
+| `transfer` | `autoCraftMissing` | **+** opens the craft dialog for missing craftable ingredients. |
+| `transfer` | `confirmAllByDefault` | Craft/Enter requests all; Shift requests only the current one. Off: the opposite. |
+| `transfer` | `autoFillGrid` | Fills the grid when the crafts finish. |
+| `queue` | `waitForFreeCpu` | Keeps requests refused because of busy CPUs and resends them later. |
+| `queue` | `showQueuePanel` | Shows the queue panel. |
+| `jei` | `altClickCraft` | Alt + click on the JEI list/bookmarks requests a craft. |
+| `jei` | `networkTooltip` | Network stock and autocraft state in tooltips. |
 
-As mudanças valem na hora, sem reiniciar.
+Changes apply immediately, no restart needed.
 
-## Compatibilidade
+## Compatibility
 
-| Componente | Versão |
+| Component | Version |
 |---|---|
 | Minecraft | 26.1.2 |
-| NeoForge | 26.1.2.x (desenvolvido com 26.1.2.109) |
-| Nodeworks | 0.11.3 até < 0.12 |
-| JEI | 29.6.2 ou superior (desenvolvido com 29.6.2.31) |
+| NeoForge | 26.1.2.x (developed with 26.1.2.109) |
+| Nodeworks | 0.11.3 up to < 0.12 |
+| JEI | 29.6.2 or newer (developed with 29.6.2.31) |
 | Java | 25 |
 
-Só precisa estar instalado no **cliente**. O servidor não precisa do addon.
+Only needed on the **client**. Servers don't need the addon.
 
-## Build
+## Building
 
-Requer JDK 25 (o desenvolvimento usou Eclipse Temurin 25 em `%USERPROFILE%\.jdks`).
+Requires JDK 25.
 
 ```powershell
 .\gradlew.bat build
 ```
 
-O jar sai em `build/libs/jeinw-<versão>.jar`.
+The jar is written to `build/libs/jeinw-<version>.jar`.
 
-## Testes de compatibilidade
+## Compatibility tests
 
-Verificam, sem abrir o jogo, se uma versão do Nodeworks ou do JEI quebra a integração (assinaturas, mixins, premissas de comportamento e faixa de versões):
+Check, without launching the game, whether a Nodeworks or JEI version breaks the integration (signatures, mixins, behavior assumptions and version ranges):
 
 ```powershell
 .\gradlew.bat test
@@ -66,23 +66,18 @@ Verificam, sem abrir o jogo, se uma versão do Nodeworks ou do JEI quebra a inte
 .\gradlew.bat test "-Pcompat_jei_version=29.7.0.10"
 ```
 
-Detalhes em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), seção 12.
-
-## Rodar em desenvolvimento
+## Running in development
 
 ```powershell
 .\gradlew.bat runClient
 ```
 
-O run de dev carrega NW, JEI, KotlinForForge e GuideME automaticamente.
+The dev run loads NW, JEI, KotlinForForge and GuideME automatically.
 
-## Documentação
+## Changelog
 
-- [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md): requisitos e decisões.
-- [docs/PUBLISHING.md](docs/PUBLISHING.md): checklist e textos para Modrinth/CurseForge.
-- [CHANGELOG.md](CHANGELOG.md): mudanças por versão.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): funcionamento interno, pontos de integração com NW e JEI, segurança, desempenho e manutenção.
+See [CHANGELOG.md](CHANGELOG.md).
 
-## Licença
+## License
 
-MIT. Veja [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
