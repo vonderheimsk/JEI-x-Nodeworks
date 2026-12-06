@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  push:
+    branches: [master]
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  # Abre/atualiza o PR de release a cada push na master.
+  # Quando esse PR é mergeado, cria a tag e a Release no GitHub.
+  release-please:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.rp.outputs.release_created }}
+      tag_name: ${{ steps.rp.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: rp
+
+  # Compila o mod e anexa o .jar à Release.
+  # Roda quando o release-please cria uma release, ou quando uma tag v* é enviada manualmente.
+  build:
+    needs: release-please
+    if: >-
+      always() &&
+      (needs.release-please.outputs.release_created == 'true' || github.ref_type == 'tag')
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ needs.release-please.outputs.tag_name || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name || github.ref }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Upload jar to release
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" build/libs/*.jar --clobber
+          else
+            # Tag enviada manualmente: cria a release com a seção mais recente do CHANGELOG.
+            awk '/^## /{n++} n==1' CHANGELOG.md | tail -n +2 > notes.md
+            gh release create "$TAG" build/libs/*.jar --title "$TAG" --notes-file notes.md
+          fi
