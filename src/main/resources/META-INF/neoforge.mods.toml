@@ -1,11 +1,13 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
 license = "${mod_license}"
+issueTrackerURL = "https://github.com/vonderheimsk/nodeworks-jei-integration/issues"
 
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
+displayURL = "https://github.com/vonderheimsk/nodeworks-jei-integration"
 logoFile = "nodeworks_jei_integration.png"
 logoBlur = false
 authors = "${mod_authors}"
