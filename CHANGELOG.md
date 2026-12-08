@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.0](https://github.com/vonderheimsk/nodeworks-jei-integration/compare/v0.1.0...v0.2.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* rebrand mod to Nodeworks: JEI Integration
+
+### Code Refactoring
+
+* rebrand mod to Nodeworks: JEI Integration ([7068391](https://github.com/vonderheimsk/nodeworks-jei-integration/commit/706839135799e5da6527e0d68b775b6942e00e49))
+
 ## 0.1.0 (first release)
 
 - Clicking **+** on a JEI crafting recipe with the Inventory Terminal open opens Nodeworks' craft amount dialog for each missing ingredient the network can autocraft.
