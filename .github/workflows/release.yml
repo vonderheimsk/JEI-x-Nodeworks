@@ -10,8 +10,6 @@ permissions:
   pull-requests: write
 
 jobs:
-  # Abre/atualiza o PR de release a cada push na master.
-  # Quando esse PR é mergeado, cria a tag e a Release no GitHub.
   release-please:
     if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
@@ -22,8 +20,6 @@ jobs:
       - uses: googleapis/release-please-action@v4
         id: rp
 
-  # Compila o mod e anexa o .jar à Release.
-  # Roda quando o release-please cria uma release, ou quando uma tag v* é enviada manualmente.
   build:
     needs: release-please
     if: >-
@@ -38,6 +34,15 @@ jobs:
         with:
           ref: ${{ needs.release-please.outputs.tag_name || github.ref }}
 
+      - name: Check tag matches mod_version
+        run: |
+          VERSION=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Tag $TAG does not match mod_version=$VERSION in gradle.properties"
+            exit 1
+          fi
+          echo "JAR=build/libs/nodeworks_jei_integration-$VERSION.jar" >> "$GITHUB_ENV"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -50,12 +55,16 @@ jobs:
           chmod +x gradlew
           ./gradlew build
 
-      - name: Upload jar to release
+      - name: Upload jar and publish release
         run: |
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" build/libs/*.jar --clobber
+            gh release upload "$TAG" "$JAR" --clobber
+            gh release edit "$TAG" --draft=false --latest
           else
-            # Tag enviada manualmente: cria a release com a seção mais recente do CHANGELOG.
-            awk '/^## /{n++} n==1' CHANGELOG.md | tail -n +2 > notes.md
-            gh release create "$TAG" build/libs/*.jar --title "$TAG" --notes-file notes.md
+            awk -v v="${TAG#v}" '/^## /{p = index($0, v) > 0} p' CHANGELOG.md | tail -n +2 > notes.md
+            if [ -s notes.md ]; then
+              gh release create "$TAG" "$JAR" --title "$TAG" --notes-file notes.md
+            else
+              gh release create "$TAG" "$JAR" --title "$TAG" --generate-notes
+            fi
           fi
