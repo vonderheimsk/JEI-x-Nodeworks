@@ -1,0 +1,18 @@
+{
+	"required": false,
+	"package": "heimsk.nodeworksjei.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"InvTerminalCraftPayloadMixin",
+		"InventoryRepoAccessor",
+		"InventoryTerminalScreenAccessor",
+		"InventoryTerminalScreenMixin",
+		"InventoryTerminalTransferHandlerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

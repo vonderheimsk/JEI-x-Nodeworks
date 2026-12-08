@@ -1,4 +1,4 @@
-# JEI x Nodeworks
+# Nodeworks: JEI Integration
 
 Client-side addon that connects **Just Enough Items (JEI)** to **Nodeworks (NW)**: clicking **+** on a JEI recipe while the Inventory Terminal is open asks the NW autocrafter for the missing ingredients the network can craft, using NW's own craft amount dialog.
 
@@ -20,7 +20,7 @@ Client-side addon that connects **Just Enough Items (JEI)** to **Nodeworks (NW)*
 
 ## Configuration
 
-In **Mods → JEI x Nodeworks → Config** (NeoForge's built-in screen) or in `config/jeinw-client.toml`. Everything is on by default:
+In **Mods → Nodeworks: JEI Integration → Config** (NeoForge's built-in screen) or in `config/nodeworks_jei_integration-client.toml`. Everything is on by default:
 
 | Section | Option | What it does |
 |---|---|---|
@@ -54,7 +54,7 @@ Requires JDK 25.
 .\gradlew.bat build
 ```
 
-The jar is written to `build/libs/jeinw-<version>.jar`.
+The jar is written to `build/libs/nodeworks_jei_integration-<version>.jar`.
 
 ## Compatibility tests
 

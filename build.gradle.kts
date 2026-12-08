@@ -109,12 +109,12 @@ tasks.test {
     val nodeworksRange = prop("nodeworks_version_range")
     val jeiRange = prop("jei_version_range")
     doFirst {
-        systemProperty("jeinw.compat.nodeworks", nodeworksFiles.asPath)
-        systemProperty("jeinw.compat.jei", jeiFiles.asPath)
-        systemProperty("jeinw.compat.own", ownClasses.classesDirs.asPath)
-        systemProperty("jeinw.compat.resources", ownClasses.resourcesDir!!.absolutePath)
-        systemProperty("jeinw.compat.nodeworksRange", nodeworksRange)
-        systemProperty("jeinw.compat.jeiRange", jeiRange)
+        systemProperty("nodeworks_jei_integration.compat.nodeworks", nodeworksFiles.asPath)
+        systemProperty("nodeworks_jei_integration.compat.jei", jeiFiles.asPath)
+        systemProperty("nodeworks_jei_integration.compat.own", ownClasses.classesDirs.asPath)
+        systemProperty("nodeworks_jei_integration.compat.resources", ownClasses.resourcesDir!!.absolutePath)
+        systemProperty("nodeworks_jei_integration.compat.nodeworksRange", nodeworksRange)
+        systemProperty("nodeworks_jei_integration.compat.jeiRange", jeiRange)
     }
     testLogging {
         events("passed", "failed", "skipped")
